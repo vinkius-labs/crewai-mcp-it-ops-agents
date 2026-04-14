@@ -1,0 +1,29 @@
+# ============================================================
+# MCP Server Registry — Vinkius AI Gateway (5 servers)
+# ============================================================
+
+# Agent 1 — Incident Triager
+triage:
+  - name: jira-cloud-mcp
+    env_var: VINKIUS_JIRA_MCP_URL
+    description: "Tickets, issues, sprints, past incidents"
+
+  - name: pagerduty-mcp
+    env_var: VINKIUS_PAGERDUTY_MCP_URL
+    description: "Active alerts, incidents, on-call schedules"
+
+# Agent 2 — Root Cause Analyst
+analysis:
+  - name: sentry-mcp
+    env_var: VINKIUS_SENTRY_MCP_URL
+    description: "Errors, exceptions, stack traces, error rates"
+
+  - name: slack-mcp
+    env_var: VINKIUS_SLACK_MCP_URL
+    description: "Channel messages, deployment mentions, team context"
+
+# Agent 3 — Runbook Writer
+knowledge:
+  - name: confluence-mcp
+    env_var: VINKIUS_CONFLUENCE_MCP_URL
+    description: "Internal docs, architecture guides, past runbooks"

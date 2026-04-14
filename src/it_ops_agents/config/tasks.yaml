@@ -1,0 +1,75 @@
+# ============================================================
+# Task Definitions — CrewAI MCP IT Ops Agents
+# ============================================================
+
+triage_incident:
+  description: >
+    Triage the reported issue with {service_name}: "{issue_description}".
+
+    1. **Jira Search**: Find related tickets — open, recently resolved,
+       and known issues tagged with this service
+    2. **PagerDuty Check**: Pull active alerts and recent incidents for
+       this service. Note on-call responder and escalation policies.
+    3. **Classification**: Set priority (P1-P4) based on business impact,
+       blast radius, and number of affected users
+    4. **History**: Identify similar past incidents and their resolutions
+
+    Flag if this appears to be a recurring issue.
+  expected_output: >
+    Incident triage report with: related Jira tickets (open + resolved),
+    active PagerDuty alerts, priority classification with reasoning,
+    and any matching historical incidents with resolutions.
+  agent: incident_triager
+
+analyze_root_cause:
+  description: >
+    Perform root cause analysis for the {service_name} issue.
+
+    1. **Sentry Errors**: Pull recent exceptions, error rates, and stack
+       traces for this service. Identify error patterns that started
+       around the time of the reported issue.
+    2. **Slack Context**: Search engineering channels for recent mentions
+       of {service_name} — deployments, config changes, or discussions
+       about issues.
+    3. **Timeline**: Build a chronological timeline of events leading
+       to the incident.
+    4. **Impact Assessment**: Quantify the blast radius — which users,
+       endpoints, or features are affected and to what degree.
+
+    Correlate Sentry errors with Slack deployment mentions to determine
+    whether a recent change is the likely cause.
+  expected_output: >
+    Root cause analysis with: probable cause, supporting evidence,
+    error patterns from Sentry, timeline of events, Slack context,
+    severity assessment, and blast radius estimation.
+  agent: root_cause_analyst
+  context:
+    - triage_incident
+
+create_runbook:
+  description: >
+    Create a troubleshooting runbook for the {service_name} issue.
+
+    1. **Confluence Check**: Search existing documentation for this
+       service — architecture docs, past runbooks, deployment guides.
+    2. **Runbook Structure**:
+       - Title and category
+       - Prerequisites (access needed, tools required)
+       - Step-by-step resolution with exact commands
+       - Expected output for each step
+       - What to do if a step fails
+       - Escalation path
+       - Prevention measures
+    3. **Compile Report**: Combine triage, RCA, and runbook into a
+       complete incident response document.
+
+    Write for the audience of "engineer on-call at 3 AM who has
+    never touched this service before."
+  expected_output: >
+    A complete incident response document with: triage summary,
+    root cause analysis, step-by-step runbook with commands and
+    expected outputs, escalation path, and prevention recommendations.
+  agent: runbook_writer
+  context:
+    - triage_incident
+    - analyze_root_cause

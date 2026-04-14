@@ -1,0 +1,40 @@
+[project]
+name = "it-ops-agents"
+version = "1.0.0"
+description = "AI agent crew that automates IT operations — incident triage, root cause analysis, and runbook generation using CrewAI + MCP servers + Google Gemini"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+keywords = [
+    "crewai", "mcp", "ai-agents", "it-operations", "incident-management",
+    "devops", "google-gemini", "multi-agent", "sre", "automation",
+]
+dependencies = [
+    "crewai>=0.108.0",
+    "crewai-tools[mcp]>=0.40.0",
+    "mcp>=1.9.0",
+    "python-dotenv>=1.1.0",
+    "pydantic>=2.11.0",
+    "rich>=14.0.0",
+    "typer>=0.15.0",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.11.0", "pytest>=8.3.0"]
+
+[project.scripts]
+it-ops = "it_ops_agents.main:app"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
